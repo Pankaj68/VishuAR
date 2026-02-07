@@ -27,6 +27,13 @@ startBtn.onclick = async () => {
   await openCamera()
 }
 
+// ✅ ADJUSTED FOR YOUR FRAME
+const FRAME_X = 120;
+const FRAME_Y = 300;
+const FRAME_W = 840;
+const FRAME_H = 1150;
+
+
 /* CAPTURE */
 captureBtn.addEventListener("click", () => {
   const canvas = document.createElement("canvas");
