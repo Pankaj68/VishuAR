@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greeting Card Generator</title>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #000000;
+  display: block;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+#startScreen .landingPage {
+  width: 100%;
+  top: 0;
+  height: 100%;
+  object-fit: contain;   /* 👈 important */
+  position: absolute;
+}
+.landingPagebottom{
+  width: 100%;
+    bottom: 0;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+        z-index: 99999;
+}
+#startScreen #startBtn {
+     position: absolute;
+    z-index: 99999;
+    width: 65%;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    bottom: 0;
+}
+
+#cameraScreen,
+#resultScreen,
+#cread {
+  display: none;
+}
+#cameraScreen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+
+#cameraScreen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+video {
+  transform: scaleX(-1);
+    z-index: -1;
+}
+
+/* 🔥 FRAME */
+#frameOverlay {
+  position: absolute;
+  inset: 0;
+  width: 73%;
+  height: 100%;
+  left: 0;
+  right: 0;
+  margin: auto;
+  object-fit: contain; 
+  pointer-events: none; /* allow button clicks */
+  z-index: 2;
+}
+
+#captureBtn {
+    position: absolute;
+    bottom: 3dvh;
+    left: 2vw;
+    z-index: 9999999;
+    width: 40vw;
+}
+#share {
+    position: absolute;
+    bottom: 3dvh;
+    right:  7vw;
+    z-index: 9999999;
+        width: 27vw;
+}
+button, input {
+  padding: 12px 16px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+}
+
+button {
+  background: #ff3d00;
+  color: #fff;
+}
+#nameDisplay , #nameformDisplay {
+  
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: #fff;
+  font-size: 36px;
+  font-weight: bold;
+
+  width: 300px;
+}
+
+#previewImg {
+  width: 220px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* ===== FINAL TEMPLATE ===== */
+#cread {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 100%;
+    /* height: 66%; */
+    /* object-fit: cover; */
+    /* object-fit: inherit; */
+    opacity: 1;
+    top: 0;
+    bottom: 0;
+  
+}
+#creadsContent {
+  position: relative;
+  width: 100%;
+  height: 80%;
+  background-image: url("/assets/template.jpeg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+/* TO NAME */
+#nameDisplay {
+  position: absolute;
+  top: 26%;
+    left: 17%;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+}
+#nameformDisplay {
+    position: absolute;
+    bottom: 12.5%;
+    left: 13%;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+}
+#cameraOverlay{width: 100%;
+  top: 0;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;}
+    #cameraOverlaybottm{width: 100%;
+  bottom: 0;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+  z-index: 99998;}
+/* PHOTO */
+#creadImg {
+      /* position: absolute; */
+   position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 73%;
+    height: auto;
+    /* object-fit: cover; */
+    /* object-fit: inherit; */
+  opacity: 1;
+  top: 0;
+  bottom: 0;
+z-index: 99;
+}
+.cameraOverlaydiv{
+      width: 100%;
+    background: #fef200;
+    height: 14dvh;
+}
+.cameraOverlaybottmdiv{
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+    background: #ed0579;
+    height: 14dvh;
+}
+button:disabled {
+  
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+.background-image {
+  display: none;
+  background: #0c0c0c;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  z-index: 100000;
+  justify-content: center;
+  align-items: center;
+  /* margin-right: 12%; */
+}
+
+
+@media only screen and (min-width: 768px) {
+  .background-image {
+    display: flex;
+  }
+
+  .main-screen {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <div class=" background-image">
+ 
+  <div class="experience-link" >
+    <p style="font-size: 1.5rem; color: #fff;">
+      This experience is only available on your mobile phone
+
+    </p>
+    <!-- <img src="assets/img/qr-code-img.png" alt="qr-code-img"> -->
+   
+  </div>
+</div>
+<!-- START -->
+<div id="startScreen" class="screen">
+  <div class="cameraOverlaydiv">
+    </div>
+    <img class="landingPage" src="/assets/LandingPage.png" alt="Loading" />
+    
+   
+      <div class="cameraOverlaybottmdiv"></div>
+    <img class="landingPagebottom" src="/assets/Landingbottom.png" alt="Loading" />
+    <img id="startBtn" src="/assets/TAPHERE.png" alt="start btn img" />
+ 
+</div>
+
+<!-- CAMERA -->
+<div id="cameraScreen" class="screen">
+  <div class="cameraOverlaydiv">
+  <img id="cameraOverlay" src="/assets/NewProject.png" />
+  </div>
+ 
+    <img id="cameraOverlaybottm" src="/assets/NewProjectbottm.png" />
+  
+  <video id="video" autoplay playsinline></video>
+<div id="frameBox">
+   <img id="frameOverlay" src="/assets/SLIDE 3.png" />
+</div>
+ <div class="cameraOverlaybottmdiv">
+<img id="captureBtn" src="/assets/Capture.png" alt="Capture">
+</div>
+</div>
+
+<!-- RESULT -->
+
+
+<!-- FINAL TEMPLATE -->
+<div id="cread">
+      <div class="cameraOverlaydiv">
+  <img id="cameraOverlay" src="/assets/NewProject.png" />
+
+  </div>
+  <img id="cameraOverlaybottm" src="/assets/NewProjectbottm.png" />
+  <img id="creadImg">
+   <div class="cameraOverlaybottmdiv">
+  <img id="captureBtn" disabled src="/assets/Capture.png" alt="Capture">
+   <img id="share"  src="/assets/Share.png" alt="share">
+  </div>
+
+</div>
+
+<script type="module" src="/js/main.js"></script>
+
+</body>
+</html>
