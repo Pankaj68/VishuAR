@@ -23,15 +23,11 @@ async function openCamera() {
 
 startBtn.onclick = async () => {
   startScreen.style.display = "none"
-  cameraScreen.style.display = "flex"
+  cameraScreen.style.display = "block"
   await openCamera()
 }
 
-// ✅ ADJUSTED FOR YOUR FRAME
-const FRAME_X = 120;
-const FRAME_Y = 300;
-const FRAME_W = 840;
-const FRAME_H = 1150;
+
 
 
 /* CAPTURE */
